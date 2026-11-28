@@ -1,0 +1,31 @@
+AutoGrid Global — GoDaddy Economy PHP Shared Hosting Guide
+============================================================
+Compatible with GoDaddy Economy Linux cPanel Shared Hosting (Apache + PHP 8.0/8.1/8.2+ with cURL & JSON).
+Zero Node.js runtime or SSH shell access required.
+
+WHAT IS INCLUDED IN THIS ZIP:
+- Prebuilt React SPA (index.html, assets/, src/assets/, sw.js)
+- Zero-dependency PHP 8 REST Backend (api/index.php) with file-locked JSON persistence (api/data/)
+- Apache URL rewrite + data-directory lockdown (.htaccess and api/.htaccess)
+- PayPal Recurring Monthly Subscriptions REST API integration (cURL) + hosted PayPal fallback
+- PHP mail() + optional Resend automated email workflow delivery
+- Dynamic Small / Medium / Large tier fees, descriptions, per-tier feature toggles & analytics
+- Browser Push Notifications service worker (sw.js) & Mobile-responsive Member Dashboard
+
+STEP-BY-STEP UPLOAD INSTRUCTIONS (GoDaddy cPanel):
+1. Extract all files from this ZIP on your computer.
+2. Open `api/config.example.php`, enter your PayPal REST Client ID & Secret, set your ADMIN_PASSCODE
+   (or leave empty to claim your admin password cleanly on first login), and save it as `api/config.php`.
+   - You can create PayPal API credentials at: https://developer.paypal.com/dashboard/applications
+   - Set `PAYPAL_ENV` to `'sandbox'` for testing or `'live'` for live production billing.
+3. Log in to GoDaddy -> Web Hosting -> cPanel -> MultiPHP Manager and ensure your domain runs PHP 8.0 or higher.
+4. Open cPanel -> File Manager -> `public_html/` (enable "Show Hidden Files" in Settings so `.htaccess` is visible).
+5. Upload the extracted files into `public_html/` (making sure `.htaccess` and `api/.htaccess` are included).
+6. Confirm PHP write permissions on `public_html/api/` (standard 0755 for directories, 0644 for files)
+   so `api/data/marketplace-db.json` can persist tiers, members, listings, payments, and analytics.
+7. Visit your domain:
+   - Click Membership -> Admin Access -> sign in with your configured Admin Username & Password
+     (or complete the first-run Admin Password Claim if ADMIN_PASSCODE was left blank).
+   - Open Admin Console -> Membership Tiers to customize Small / Medium / Large fees and toggle features.
+   - Open Admin Console -> PayPal Gateway -> click "Sync PayPal Monthly Plans" once your API keys are in `api/config.php`.
+   - Open Admin Console -> Customizer / Studio to adjust your visible Top-Left Logo Height and upload your logo.

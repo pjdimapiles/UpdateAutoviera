@@ -1,0 +1,6 @@
+{
+  "name": "AutoGrid Global",
+  "description": "Global automotive marketplace with multi-country listings, dealer storefronts, auto-carousel galleries, 360-degree walkaround videos, and a live GUI theme customizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

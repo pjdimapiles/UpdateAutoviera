@@ -1,0 +1,23 @@
+Options -Indexes
+RewriteEngine On
+
+# Block direct HTTP access to local JSON database files and secret config
+RewriteRule ^api/data/ - [F,L]
+RewriteRule ^api/config\.php$ - [F,L]
+RewriteRule ^api/config\.example\.php$ - [F,L]
+
+# Forward Authorization header cleanly under GoDaddy Apache / CGI / FastCGI
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Route all /api/* requests to PHP 8 backend router
+RewriteCond %{REQUEST_URI} ^/api(/.*)?$
+RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+
+# Serve existing static files (JS, CSS, images, sw.js, robots.txt, sitemap.xml)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# SPA fallback to React index.html
+RewriteRule ^ index.html [L]
